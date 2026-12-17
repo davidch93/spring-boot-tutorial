@@ -48,7 +48,7 @@ public class MessageProducerService {
      * @param partition Number of partition.
      */
     public void sendMessageToPartition(String message, int partition) {
-        kafkaTemplate.send(partitionedTopicName, partition, message);
+        kafkaTemplate.send(partitionedTopicName, partition, null, message);
     }
 
     /**

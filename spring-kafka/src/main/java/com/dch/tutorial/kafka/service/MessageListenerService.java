@@ -20,17 +20,17 @@ public class MessageListenerService {
 
     public CountDownLatch latch = new CountDownLatch(3);
     public CountDownLatch partitionLatch = new CountDownLatch(2);
-    public CountDownLatch filterLatch = new CountDownLatch(2);
+    public CountDownLatch filterLatch = new CountDownLatch(1);
     public CountDownLatch greetingLatch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "${kafka.topic.default}", group = "foo",
+    @KafkaListener(topics = "${kafka.topic.default}", groupId = "foo",
             containerFactory = "fooKafkaListenerContainerFactory")
     public void listenGroupFoo(String message) {
         System.out.println("Received Message in group 'foo': " + message);
         latch.countDown();
     }
 
-    @KafkaListener(topics = "${kafka.topic.default}", group = "bar",
+    @KafkaListener(topics = "${kafka.topic.default}", groupId = "bar",
             containerFactory = "barKafkaListenerContainerFactory")
     public void listenGroupBar(String message) {
         System.out.println("Received Message in group 'bar': " + message);
@@ -38,14 +38,14 @@ public class MessageListenerService {
     }
 
     @KafkaListener(topics = "${kafka.topic.default}", containerFactory = "headersKafkaListenerContainerFactory")
-    public void listenWithHeaders(@Payload String message, @Header(KafkaHeaders.RECEIVED_PARTITION_ID) int partition) {
+    public void listenWithHeaders(@Payload String message, @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {
         System.out.println("Received Message: " + message + " from partition: " + partition);
         latch.countDown();
     }
 
     @KafkaListener(topicPartitions = @TopicPartition(topic = "${kafka.topic.partitioned}", partitions = {"0", "3"}),
             containerFactory = "partitionsKafkaListenerContainerFactory")
-    public void listenToPartition(@Payload String message, @Header(KafkaHeaders.RECEIVED_PARTITION_ID) int partition) {
+    public void listenToPartition(@Payload String message, @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {
         System.out.println("Received Message: " + message + " from partition: " + partition);
         partitionLatch.countDown();
     }
