@@ -1,6 +1,6 @@
 package com.dch.tutorial.thymeleaf.common.validator;
 
-import javax.validation.groups.Default;
+import jakarta.validation.groups.Default;
 
 /**
  * Interface of create validation group. Use this interface for grouping

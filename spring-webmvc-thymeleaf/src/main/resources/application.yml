@@ -3,20 +3,28 @@ logging:
 server:
   port: 8081
 spring:
+  data:
+    web:
+      pageable:
+        default-page-size: 5
   datasource:
-    driver-class-name: org.h2.Driver
     url: jdbc:h2:mem:db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
     username: weather
     password: weather
   jpa:
-    database: h2
     hibernate:
       ddl-auto: update
-      use-new-id-generator-mappings: true
     properties:
       hibernate:
         format_sql: true
     show-sql: true
   messages:
     basename: i18n/messages/messages
-    cache-seconds: 3600
+    cache-duration: 1h
+  thymeleaf:
+    cache: false
+
+openweathermap:
+  api: https://api.openweathermap.org/data/2.5/weather
+  # The key comes from the environment only. Without it the application starts and only the weather lookup complains.
+  app-id: ${OPENWEATHERMAP_APP_ID:}

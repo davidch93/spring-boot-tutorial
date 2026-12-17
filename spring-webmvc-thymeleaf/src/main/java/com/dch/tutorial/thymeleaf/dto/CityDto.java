@@ -2,7 +2,7 @@ package com.dch.tutorial.thymeleaf.dto;
 
 import com.dch.tutorial.thymeleaf.common.validator.CreateValidationGroup;
 import com.dch.tutorial.thymeleaf.common.validator.UpdateValidationGroup;
-import org.hibernate.validator.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * DTO class used for City data transfer process.

@@ -13,7 +13,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.Locale;
@@ -84,8 +86,7 @@ public class CityController extends BaseController {
 
     @GetMapping(value = "/edit/{id}")
     public ModelAndView editPage(ModelAndView mav, @PathVariable("id") Long cityId) {
-        CityEntity cityEntity = cityService.get(cityId)
-                .orElseThrow(() -> new RuntimeException("City with ID " + cityId + " not found!"));
+        CityEntity cityEntity = findActive(cityId);
         mav.addObject("cityDto", copyProperties(cityEntity, CityDto.class));
         mav.addObject("url", "edit");
         mav.addObject("cityId", cityId);
@@ -99,10 +100,11 @@ public class CityController extends BaseController {
                                  @Validated(CreateValidationGroup.class) CityDto cityDto, BindingResult bindingResult, Locale locale) {
 
         if (!bindingResult.hasErrors()) {
-            CityEntity cityEntity = copyProperties(cityDto, CityEntity.class);
-            cityEntity.setCityId(cityId);
-            cityEntity.setStatus(DataStatus.ACTIVATED);
-            cityService.save(cityEntity);
+            // Change the stored city instead of building a new one, which would lose its creation date.
+            CityEntity cityEntity = findActive(cityId);
+            cityEntity.setName(cityDto.getName());
+            cityEntity.setCountryCode(cityDto.getCountryCode());
+            cityService.update(cityEntity);
 
             mav.addObject("message",
                     messageSource.getMessage("msg.success.city.edited", new String[]{cityDto.getName()}, locale));
@@ -119,8 +121,7 @@ public class CityController extends BaseController {
 
     @PostMapping(value = "/remove/{id}")
     public ModelAndView removeCity(ModelAndView mav, @PathVariable("id") Long cityId, Locale locale) {
-        CityEntity cityEntity = cityService.get(cityId)
-                .orElseThrow(() -> new RuntimeException("City with ID " + cityId + " not found!"));
+        CityEntity cityEntity = findActive(cityId);
         cityService.remove(cityEntity);
 
         mav.addObject("message",
@@ -128,5 +129,11 @@ public class CityController extends BaseController {
         mav.setViewName("city/city");
         mav.addObject("activeTab", "city");
         return mav;
+    }
+
+    private CityEntity findActive(Long cityId) {
+        return cityService.get(cityId).filter(city -> city.getStatus() == DataStatus.ACTIVATED)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "City with ID " + cityId + " not found!"));
     }
 }

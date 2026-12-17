@@ -4,4 +4,4 @@ set -eu
 cd "$(dirname "$0")"
 exec docker run --rm -v "$PWD":/work -w /work -v tutorial-cache:/cache \
   maven@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 \
-  sh -c 'for module in spring-kafka; do mvn -B -ntp -Dmaven.repo.local=/cache/m2 -f "$module/pom.xml" clean verify || exit 1; done'
+  sh -c 'for module in spring-kafka spring-webmvc-thymeleaf; do mvn -B -ntp -Dmaven.repo.local=/cache/m2 -f "$module/pom.xml" clean verify || exit 1; done'

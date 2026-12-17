@@ -38,14 +38,14 @@ public abstract class BaseController {
             if (source == null)
                 return null;
 
-            T target = clazz.newInstance();
+            T target = clazz.getDeclaredConstructor().newInstance();
             if (ignoreProperty != null)
                 BeanUtils.copyProperties(source, target, ignoreProperty);
             else
                 BeanUtils.copyProperties(source, target);
 
             return target;
-        } catch (InstantiationException | IllegalAccessException ex) {
+        } catch (ReflectiveOperationException ex) {
             throw new RuntimeException(ex.getMessage(), ex);
         }
     }

@@ -1,6 +1,6 @@
 <th:block xmlns:th="http://www.thymeleaf.org"
           xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-          layout:decorator="home" layout:fragment="sub-content">
+          layout:decorate="home" layout:fragment="sub-content">
     <div class="col-lg-9">
         <div class="card mt-4">
             <div class="card-header">
@@ -20,6 +20,8 @@
                     </div>
                 </form>
                 <br/>
+
+                <p class="required" th:if="${error != null}" th:text="${error}"></p>
 
                 <th:block th:if="${openWeatherMap != null}">
                     <table>
