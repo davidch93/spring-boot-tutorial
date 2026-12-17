@@ -5,7 +5,7 @@ import com.dch.tutorial.kafka.service.MessageListenerService;
 import com.dch.tutorial.kafka.service.MessageProducerService;
 import org.apache.kafka.clients.admin.AdminClient;
 import org.apache.kafka.clients.admin.AdminClientConfig;
-import org.apache.kafka.clients.admin.ConsumerGroupListing;
+import org.apache.kafka.clients.admin.GroupListing;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -115,8 +115,8 @@ class SpringKafkaApplicationTests {
 
         try (AdminClient admin = AdminClient.create(Map.<String, Object>of(
                 AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapAddress))) {
-            Set<String> groups = admin.listConsumerGroups().all().get(10, TimeUnit.SECONDS).stream()
-                    .map(ConsumerGroupListing::groupId)
+            Set<String> groups = admin.listGroups().all().get(10, TimeUnit.SECONDS).stream()
+                    .map(GroupListing::groupId)
                     .collect(Collectors.toSet());
             assertThat(groups).contains("foo", "bar", "headers").doesNotContain("kafka");
         }
