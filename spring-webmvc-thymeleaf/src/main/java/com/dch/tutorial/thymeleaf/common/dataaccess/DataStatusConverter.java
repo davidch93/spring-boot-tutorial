@@ -2,7 +2,7 @@ package com.dch.tutorial.thymeleaf.common.dataaccess;
 
 import com.dch.tutorial.thymeleaf.enums.DataStatus;
 
-import javax.persistence.AttributeConverter;
+import jakarta.persistence.AttributeConverter;
 
 /**
  * Class that used to convert entity attribute state into database column
@@ -14,18 +14,18 @@ public class DataStatusConverter implements AttributeConverter<DataStatus, Integ
 
     @Override
     public Integer convertToDatabaseColumn(DataStatus dataStatus) {
-        return dataStatus.getCode();
+        return dataStatus == null ? null : dataStatus.getCode();
     }
 
     @Override
     public DataStatus convertToEntityAttribute(Integer dbData) {
-        switch (dbData) {
-            case 0:
-                return DataStatus.ACTIVATED;
-            case 1:
-                return DataStatus.DELETED;
-            default:
-                return null;
-        }
+        if (dbData == null)
+            return null;
+
+        return switch (dbData) {
+            case 0 -> DataStatus.ACTIVATED;
+            case 1 -> DataStatus.DELETED;
+            default -> null;
+        };
     }
 }

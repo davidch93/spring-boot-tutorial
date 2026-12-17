@@ -38,12 +38,12 @@ public abstract class GenericServiceImpl<T extends BaseEntity, ID extends Serial
 
     @Override
     public boolean exists(ID id) {
-        return repository.exists(id);
+        return repository.existsById(id);
     }
 
     @Override
     public Optional<T> get(ID id) {
-        return Optional.of(repository.findOne(id));
+        return repository.findById(id);
     }
 
     @Override
@@ -53,7 +53,7 @@ public abstract class GenericServiceImpl<T extends BaseEntity, ID extends Serial
 
     @Override
     public void delete(ID id) {
-        repository.delete(id);
+        repository.deleteById(id);
     }
 
     @Override
@@ -63,7 +63,7 @@ public abstract class GenericServiceImpl<T extends BaseEntity, ID extends Serial
 
     @Override
     public void remove(ID id) {
-        T entity = get(id).orElseThrow(() -> new RuntimeException("ID not found!"));
+        T entity = get(id).orElseThrow(() -> new IllegalArgumentException("ID not found!"));
         entity.setStatus(DataStatus.DELETED);
         update(entity);
     }

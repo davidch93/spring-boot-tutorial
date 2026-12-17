@@ -3,30 +3,44 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.dch.tutorial</groupId>
-        <artifactId>spring-boot-tutorial</artifactId>
-        <version>1.0.0</version>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.1</version>
+        <relativePath/>
     </parent>
 
     <groupId>com.dch.tutorial.thymeleaf</groupId>
     <artifactId>spring-webmvc-thymeleaf</artifactId>
+    <version>1.0.0</version>
     <packaging>jar</packaging>
     <name>Spring Boot Web MVC Thymeleaf</name>
-    <description>Tutorial project for Spring Web MVC based using Thymeleaf. This tutorial based on Spring 4 and Java
-        8.
+    <description>Tutorial project for Spring Web MVC using Thymeleaf: cities and their weather, in an H2 database.
     </description>
 
     <properties>
-        <thymeleaf.version>3.0.3.RELEASE</thymeleaf.version>
-        <thymeleaf-layout-dialect.version>2.2.1</thymeleaf-layout-dialect.version>
-        <webjars-bootstrap.version>4.0.0-beta.2</webjars-bootstrap.version>
+        <java.version>21</java.version>
+        <!-- The pages link to these versions, see templates/layout/base-layout.html. -->
+        <webjars-bootstrap.version>4.6.2</webjars-bootstrap.version>
+        <webjars-jquery.version>3.5.1</webjars-jquery.version>
+        <webjars-popper.version>1.16.0</webjars-popper.version>
     </properties>
 
     <dependencies>
-        <!-- Spring -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>nz.net.ultraq.thymeleaf</groupId>
+            <artifactId>thymeleaf-layout-dialect</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -34,14 +48,14 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-configuration-processor</artifactId>
-            <optional>true</optional>
+            <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
         <!-- H2 -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
+            <scope>runtime</scope>
         </dependency>
 
         <!-- Webjars -->
@@ -49,12 +63,27 @@
             <groupId>org.webjars</groupId>
             <artifactId>bootstrap</artifactId>
             <version>${webjars-bootstrap.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.webjars.npm</groupId>
-                    <artifactId>popper.js</artifactId>
-                </exclusion>
-            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars</groupId>
+            <artifactId>jquery</artifactId>
+            <version>${webjars-jquery.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars</groupId>
+            <artifactId>popper.js</artifactId>
+            <version>${webjars-popper.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>

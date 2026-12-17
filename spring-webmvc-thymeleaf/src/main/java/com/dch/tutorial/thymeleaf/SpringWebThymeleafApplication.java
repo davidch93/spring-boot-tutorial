@@ -1,7 +1,10 @@
 package com.dch.tutorial.thymeleaf;
 
+import com.dch.tutorial.thymeleaf.config.OpenWeatherMapSetting;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 /**
  * Main application of Spring Web MVC using Thymeleaf and used to start
@@ -10,6 +13,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @author David.Christianto
  */
 @SpringBootApplication
+@EnableJpaAuditing
+@EnableConfigurationProperties(OpenWeatherMapSetting.class)
 public class SpringWebThymeleafApplication {
 
     /**

@@ -6,9 +6,9 @@ a time.
 | Module                                           | Moved to Spring Boot 4.2 / Java 21 |
 |--------------------------------------------------|------------------------------------|
 | [spring-kafka](spring-kafka)                     | Yes                                |
+| [spring-webmvc-thymeleaf](spring-webmvc-thymeleaf) | Yes                              |
 | [spring-camunda-rest](spring-camunda-rest)       | No                                 |
 | [spring-cloud](spring-cloud)                     | No                                 |
-| [spring-webmvc-thymeleaf](spring-webmvc-thymeleaf) | No                               |
 
 ## Checks
 

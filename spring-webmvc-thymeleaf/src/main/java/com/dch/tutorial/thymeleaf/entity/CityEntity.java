@@ -2,7 +2,7 @@ package com.dch.tutorial.thymeleaf.entity;
 
 import com.dch.tutorial.thymeleaf.common.dataaccess.BaseEntity;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.io.Serializable;
 
 /**
