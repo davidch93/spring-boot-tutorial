@@ -15,7 +15,7 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // CSRF protection is on by default, only the login that Spring Security adds otherwise is left out.
+        // CSRF protection is on by default, the login that Spring Security adds otherwise is left out.
         http.authorizeHttpRequests(requests -> requests.anyRequest().permitAll());
         return http.build();
     }

@@ -3,6 +3,9 @@ logging:
 server:
   port: 8081
 spring:
+  autoconfigure:
+    # There is no login, so Spring Security needs no generated user and password.
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
   data:
     web:
       pageable:
