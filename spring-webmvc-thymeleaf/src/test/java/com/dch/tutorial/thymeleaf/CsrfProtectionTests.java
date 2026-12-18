@@ -5,6 +5,7 @@ import com.dch.tutorial.thymeleaf.entity.WeatherEntity;
 import com.dch.tutorial.thymeleaf.enums.DataStatus;
 import com.dch.tutorial.thymeleaf.repository.CityRepository;
 import com.dch.tutorial.thymeleaf.repository.WeatherRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,6 +41,13 @@ class CsrfProtectionTests {
     void emptyDatabase() {
         cities.deleteAll();
         weathers.deleteAll();
+    }
+
+    // The database is shared with the other test classes, so leave nothing in it.
+    @AfterEach
+    void leaveNothingBehind() {
+        weathers.deleteAll();
+        cities.deleteAll();
     }
 
     @Test

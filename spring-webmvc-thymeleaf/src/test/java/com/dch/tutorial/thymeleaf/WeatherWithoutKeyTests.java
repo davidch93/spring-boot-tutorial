@@ -1,6 +1,7 @@
 package com.dch.tutorial.thymeleaf;
 
 import com.dch.tutorial.thymeleaf.repository.WeatherRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -37,6 +38,12 @@ class WeatherWithoutKeyTests {
 
     @Autowired
     private WeatherRepository weathers;
+
+    // The database is shared with the other test classes, whatever order they run in.
+    @BeforeEach
+    void emptyDatabase() {
+        weathers.deleteAll();
+    }
 
     @Test
     void otherPagesStillWork() throws Exception {
