@@ -20,3 +20,12 @@ The goal of the REST API is to provide access to all relevant interfaces of the 
    4. TaskListener#{complete, delete}
    5. ExecutionListener#end
    ```
+
+## Configuration
+The REST API requires HTTP Basic authentication, and the application will not start unless these environment variables are set:
+
+| Variable        | Purpose                                         |
+|-----------------|-------------------------------------------------|
+| `DB_PASSWORD`   | PostgreSQL password (`DB_USERNAME` defaults to `postgres`) |
+| `REST_USERNAME` | Username for the REST API                       |
+| `REST_PASSWORD` | Password for the REST API                       |

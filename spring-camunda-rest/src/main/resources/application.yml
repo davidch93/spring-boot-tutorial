@@ -4,8 +4,14 @@ spring:
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/camundabpm
-    username: postgres
-    password: P4ssw0rd
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+security:
+  basic:
+    enabled: true
+  user:
+    name: ${REST_USERNAME}
+    password: ${REST_PASSWORD}
 camunda:
   bpm:
     history-level: full
